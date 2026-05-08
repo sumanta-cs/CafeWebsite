@@ -1,0 +1,63 @@
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        Shopping Cart
+    </h1>
+
+    @for(item of cartItems; track item.id)
+    {
+        <div class="card mb-3 shadow">
+
+            <div class="card-body">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>{{ item.description }}</p>
+
+                <h4>
+                    ₹ {{ item.price }}
+                </h4>
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        class="btn btn-danger"
+                        (click)="decreaseQuantity(item)">
+                        -
+                    </button>
+
+                    <button class="btn btn-light">
+                        {{ item.quantity }}
+                    </button>
+
+                    <button
+                        class="btn btn-success"
+                        (click)="increaseQuantity(item)">
+                        +
+                    </button>
+
+                </div>
+
+                <button
+                    class="btn btn-dark mt-3"
+                    (click)="removeItem(item)">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+        </div>
+    }
+
+    <div class="card p-4 shadow">
+
+        <h2>
+            Total Amount:
+            ₹ {{ total }}
+        </h2>
+
+    </div>
+
+</div>
