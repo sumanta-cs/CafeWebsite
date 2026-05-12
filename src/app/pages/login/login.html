@@ -1,53 +1,88 @@
-<div class="container mt-5">
+<div class="login-page">
 
-    <div class="row justify-content-center">
+  <!-- LEFT SIDE -->
 
-        <div class="col-md-4">
+  <div class="left-section">
 
-            <div class="card shadow p-4">
+    <div class="overlay">
 
-                <h2 class="text-center mb-4">
-                    Admin Login
-                </h2>
+      <div class="brand-content">
 
-                <div class="mb-3">
+        <h1>
+          ☕ CafeUI
+        </h1>
 
-                    <label>
-                        Username
-                    </label>
+        <p>
+          Premium Cafe Admin Panel 😎
+        </p>
 
-                    <input
-                        type="text"
-                        class="form-control"
-                        [(ngModel)]="username">
-
-                </div>
-
-                <div class="mb-4">
-
-                    <label>
-                        Password
-                    </label>
-
-                    <input
-                        type="password"
-                        class="form-control"
-                        [(ngModel)]="password">
-
-                </div>
-
-                <button
-                    class="btn btn-dark w-100"
-                    (click)="login()">
-
-                    Login
-
-                </button>
-
-            </div>
-
-        </div>
+      </div>
 
     </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+
+  <div class="right-section">
+
+    <div class="login-card">
+
+      <h1 class="login-title">
+        Admin Login 🔐
+      </h1>
+
+      <p class="login-subtitle">
+        Welcome Back Admin 😎
+      </p>
+
+      <!-- USERNAME -->
+
+      <div class="input-group-custom">
+
+        <label>
+          Username
+        </label>
+
+        <input
+        type="text"
+
+        placeholder="Enter Username"
+
+        [(ngModel)]="username">
+
+      </div>
+
+      <!-- PASSWORD -->
+
+      <div class="input-group-custom">
+
+        <label>
+          Password
+        </label>
+
+        <input
+        type="password"
+
+        placeholder="Enter Password"
+
+        [(ngModel)]="password">
+
+      </div>
+
+      <!-- BUTTON -->
+
+      <button
+      class="login-btn"
+
+      (click)="login()">
+
+        Login 🚀
+
+      </button>
+
+    </div>
+
+  </div>
 
 </div>

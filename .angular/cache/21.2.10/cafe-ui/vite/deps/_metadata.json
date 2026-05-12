@@ -1,67 +1,76 @@
 {
-  "hash": "df2a9b22",
-  "configHash": "51a8fd8d",
+  "hash": "da7fe490",
+  "configHash": "ce1940cd",
   "lockfileHash": "bdd0cdf9",
-  "browserHash": "e3be5db9",
+  "browserHash": "70b22531",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "43a8d701",
+      "fileHash": "2ef66ce8",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "f8ff4047",
+      "fileHash": "6bcdc613",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "234e25b7",
+      "fileHash": "18c7de22",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "3ed37c24",
+      "fileHash": "92af1efd",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "023da73e",
+      "fileHash": "8c77f8e6",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "a2256835",
+      "fileHash": "83e9468e",
+      "needsInterop": false
+    },
+    "rxjs": {
+      "src": "../../../../../../node_modules/rxjs/dist/esm5/index.js",
+      "file": "rxjs.js",
+      "fileHash": "13092df5",
       "needsInterop": false
     },
     "sweetalert2": {
       "src": "../../../../../../node_modules/sweetalert2/dist/sweetalert2.esm.all.js",
       "file": "sweetalert2.js",
-      "fileHash": "effddeb0",
+      "fileHash": "73038177",
       "needsInterop": false
     }
   },
   "chunks": {
-    "chunk-7YRDKQW4": {
-      "file": "chunk-7YRDKQW4.js"
+    "chunk-36FTFWXE": {
+      "file": "chunk-36FTFWXE.js"
     },
-    "chunk-BOVDR5FI": {
-      "file": "chunk-BOVDR5FI.js"
+    "chunk-Q7R77OPV": {
+      "file": "chunk-Q7R77OPV.js"
     },
-    "chunk-ZM6TAV74": {
-      "file": "chunk-ZM6TAV74.js"
+    "chunk-47PS4WZQ": {
+      "file": "chunk-47PS4WZQ.js"
     },
-    "chunk-VBNK7QE6": {
-      "file": "chunk-VBNK7QE6.js"
+    "chunk-HQ7YNEF6": {
+      "file": "chunk-HQ7YNEF6.js"
     },
-    "chunk-2Q7ZWSM4": {
-      "file": "chunk-2Q7ZWSM4.js"
+    "chunk-73LU7FGP": {
+      "file": "chunk-73LU7FGP.js"
+    },
+    "chunk-RSS3ODKE": {
+      "file": "chunk-RSS3ODKE.js"
     },
     "chunk-GOMI4DH3": {
       "file": "chunk-GOMI4DH3.js"

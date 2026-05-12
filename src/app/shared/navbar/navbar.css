@@ -1,0 +1,44 @@
+.custom-navbar
+{
+    background:
+    linear-gradient(
+        90deg,
+        #1e1e1e,
+        #6f4e37
+    );
+
+    padding:
+    15px 0;
+
+    box-shadow:
+    0 4px 20px
+    rgba(0,0,0,0.3);
+}
+
+.logo
+{
+    font-size: 28px;
+
+    font-weight: bold;
+
+    color: white !important;
+}
+
+.nav-link
+{
+    color: white !important;
+
+    margin-left: 20px;
+
+    font-size: 18px;
+
+    transition: 0.3s;
+}
+
+.nav-link:hover
+{
+    color: #ffd700 !important;
+
+    transform:
+    translateY(-2px);
+}

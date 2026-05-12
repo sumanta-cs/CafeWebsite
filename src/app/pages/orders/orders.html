@@ -1,0 +1,186 @@
+<app-admin-sidebar></app-admin-sidebar>
+
+<div class="orders-page">
+
+  <!-- HEADER -->
+
+  <div class="orders-header">
+
+    <h1 class="orders-title">
+      Orders Management 🚚
+    </h1>
+
+    <p class="orders-subtitle">
+      Manage customer orders easily 😎
+    </p>
+
+  </div>
+
+  <!-- ORDER CARD -->
+<div class="orders-grid">
+  <div
+  *ngFor="let order of paginatedOrders"
+
+  class="order-card">
+
+    <!-- TOP -->
+
+    <div class="order-top">
+
+      <div>
+
+        <h3 class="customer-name">
+          {{ order.customerName }}
+        </h3>
+
+        <p class="small-text">
+          📞 {{ order.phoneNumber }}
+        </p>
+
+        <p class="small-text">
+          📍 {{ order.address }}
+        </p>
+
+      </div>
+
+      <div class="price-box">
+
+        ₹ {{ order.totalAmount }}
+
+      </div>
+
+    </div>
+
+    <!-- STATUS -->
+
+    <div class="status-row">
+
+      <span
+      class="status-badge"
+
+      [ngClass]="{
+
+        'pending': order.status === 'Pending',
+
+        'preparing': order.status === 'Preparing',
+
+        'delivered': order.status === 'Delivered',
+
+        'cancelled': order.status === 'Cancelled'
+
+      }">
+
+        {{ order.status }}
+
+      </span>
+
+      <div class="action-box">
+
+        <select
+        class="status-select"
+
+        [(ngModel)]="order.status">
+
+          <option value="Pending">
+            Pending
+          </option>
+
+          <option value="Preparing">
+            Preparing
+          </option>
+
+          <option value="Delivered">
+            Delivered
+          </option>
+
+          <option value="Cancelled">
+            Cancelled
+          </option>
+
+        </select>
+
+        <button
+        class="save-btn"
+
+        (click)="updateStatus(order)">
+
+          Save
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- DATE -->
+
+    <p class="date-box">
+
+      🕒 {{ order.orderDate }}
+
+    </p>
+
+    <!-- ITEMS -->
+
+    <div class="items-wrapper">
+
+      <div
+      class="item-card"
+
+      *ngFor="let item of order.orderItems">
+
+        <div>
+
+          <h5>
+            🍔 {{ item.productName }}
+          </h5>
+
+          <p>
+            Qty: {{ item.quantity }}
+          </p>
+
+        </div>
+
+        <h6 class="item-price">
+
+          ₹ {{ item.price }}
+
+        </h6>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+  <!-- PAGINATION -->
+
+  <div class="pagination-box">
+
+    <button
+    class="page-btn"
+
+    (click)="prevPage()">
+
+      ⬅ Previous
+
+    </button>
+
+    <span class="page-number">
+
+      Page {{ currentPage }}
+
+    </span>
+
+    <button
+    class="page-btn"
+
+    (click)="nextPage()">
+
+      Next ➡
+
+    </button>
+
+  </div>
+
+</div>

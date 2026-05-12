@@ -1,63 +1,162 @@
-<div class="container mt-5">
+<div class="cart-page">
 
-    <h1 class="mb-4">
-        Shopping Cart
-    </h1>
+  <div class="container py-5">
 
-    @for(item of cartItems; track item.id)
-    {
-        <div class="card mb-3 shadow">
+    <div
+    class="d-flex justify-content-between align-items-center mb-5">
 
-            <div class="card-body">
+      <div>
 
-                <h3>{{ item.name }}</h3>
+        <h1 class="cart-title">
+          🛒 Shopping Cart
+        </h1>
 
-                <p>{{ item.description }}</p>
+        <p class="cart-subtitle">
+          Review your delicious order 😎
+        </p>
 
-                <h4>
-                    ₹ {{ item.price }}
-                </h4>
-
-                <div class="d-flex gap-2">
-
-                    <button
-                        class="btn btn-danger"
-                        (click)="decreaseQuantity(item)">
-                        -
-                    </button>
-
-                    <button class="btn btn-light">
-                        {{ item.quantity }}
-                    </button>
-
-                    <button
-                        class="btn btn-success"
-                        (click)="increaseQuantity(item)">
-                        +
-                    </button>
-
-                </div>
-
-                <button
-                    class="btn btn-dark mt-3"
-                    (click)="removeItem(item)">
-
-                    Remove
-
-                </button>
-
-            </div>
-
-        </div>
-    }
-
-    <div class="card p-4 shadow">
-
-        <h2>
-            Total Amount:
-            ₹ {{ total }}
-        </h2>
+      </div>
 
     </div>
+
+    <div
+    class="cart-card mb-4"
+
+    *ngFor="let item of cartItems">
+
+      <div class="row align-items-center">
+
+        <!-- IMAGE -->
+
+        <div class="col-md-3">
+
+          <img
+          [src]="item.imageUrl"
+
+          class="cart-image">
+
+        </div>
+
+        <!-- DETAILS -->
+
+        <div class="col-md-5">
+
+          <h2 class="food-title">
+
+            {{ item.name }}
+
+          </h2>
+
+          <p class="food-desc">
+
+            {{ item.description }}
+
+          </p>
+
+          <h4 class="food-price">
+
+            ₹ {{ item.price }}
+
+          </h4>
+
+        </div>
+
+        <!-- QUANTITY -->
+
+        <div class="col-md-2">
+
+          <div class="quantity-box">
+
+            <button
+            class="qty-btn"
+
+            (click)="decreaseQuantity(item)">
+
+              -
+
+            </button>
+
+            <span class="qty-number">
+
+              {{ item.quantity }}
+
+            </span>
+
+            <button
+            class="qty-btn"
+
+            (click)="increaseQuantity(item)">
+
+              +
+
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- REMOVE -->
+
+        <div class="col-md-2 text-end">
+
+          <button
+          class="remove-btn"
+
+          (click)="removeItem(item)">
+
+            Remove
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- TOTAL CARD -->
+
+    <div class="total-card mt-5">
+
+      <div
+      class="d-flex justify-content-between align-items-center">
+
+        <h2>
+          Total Amount
+        </h2>
+
+        <h1 class="total-price">
+
+          ₹ {{ total }}
+
+        </h1>
+
+      </div>
+
+      <div class="d-flex gap-3 mt-4">
+
+        <button
+        class="clear-btn w-50"
+
+        (click)="clearCart()">
+
+          Clear Cart
+
+        </button>
+
+        <button
+        class="checkout-btn w-50"
+
+        routerLink="/checkout">
+
+          Checkout 🚀
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
 
 </div>

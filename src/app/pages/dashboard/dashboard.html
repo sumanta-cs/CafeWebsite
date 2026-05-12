@@ -1,0 +1,143 @@
+<app-admin-sidebar></app-admin-sidebar>
+
+<div class="dashboard-container">
+
+  <!-- TITLE -->
+
+  <div class="header-box">
+
+    <h1>
+      Admin Dashboard 😎
+    </h1>
+
+    <p>
+      Cafe Analytics Overview
+    </p>
+
+  </div>
+
+  <div class="dashboard-wrapper">
+
+    <!-- LEFT CIRCLE -->
+
+    <div class="circle-section">
+
+      <div class="main-circle">
+
+        <div class="circle-content">
+
+          <h5>
+            TOTAL
+          </h5>
+
+          <h1>
+            {{ dashboardData?.totalOrders }}
+          </h1>
+
+          <p>
+            Orders
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT STATS -->
+
+    <div class="stats-section">
+
+      <!-- CARD 1 -->
+
+      <div class="info-card purple-card">
+
+        <div class="step-circle">
+          01
+        </div>
+
+        <div class="info-content">
+
+          <h3>
+            Total Sales
+          </h3>
+
+          <p>
+            ₹ {{ dashboardData?.totalSales }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="info-card blue-card">
+
+        <div class="step-circle">
+          02
+        </div>
+
+        <div class="info-content">
+
+          <h3>
+            Pending Orders
+          </h3>
+
+          <p>
+            {{ dashboardData?.pendingOrders }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="info-card orange-card">
+
+        <div class="step-circle">
+          03
+        </div>
+
+        <div class="info-content">
+
+          <h3>
+            Delivered Orders
+          </h3>
+
+          <p>
+            {{ dashboardData?.deliveredOrders }}
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="info-card green-card">
+
+        <div class="step-circle">
+          04
+        </div>
+
+        <div class="info-content">
+
+          <h3>
+            Growth Rate
+          </h3>
+
+          <p>
+            95%
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

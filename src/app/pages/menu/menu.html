@@ -1,54 +1,124 @@
-<div class="container mt-5">
+<div class="menu-page">
 
-  <div class="d-flex justify-content-between align-items-center mb-5">
+  <div class="container py-5">
 
-    <h1>Cafe Menu</h1>
+    <div
+    class="d-flex justify-content-between align-items-center mb-5">
 
-    <a
+      <div>
+
+        <h1 class="menu-title">
+          ☕ Cafe Menu
+        </h1>
+
+        <p class="menu-subtitle">
+          Fresh Coffee & Delicious Snacks 😎
+        </p>
+
+      </div>
+
+      <a
       routerLink="/cart"
-      class="btn btn-dark">
+      class="cart-btn">
 
-      Go To Cart
+        🛒 Go To Cart
 
-    </a>
+      </a>
 
-  </div>
+    </div>
 
-  <div class="row">
+    <div class="row g-4">
 
-    @for (item of products; track item.id) {
+      <div
+      class="col-lg-4 col-md-6"
 
-      <div class="col-md-4 mb-4">
+      *ngFor="let item of paginatedProducts">
 
-        <div class="card shadow-lg border-0 h-100">
+        <div class="menu-card">
 
-          <img
-  [src]="item.imageUrl"
-  class="card-img-top"
-  style="height:250px; object-fit:cover;"
->
-          <div class="card-body">
+          <div class="image-box">
 
-            <h3>{{ item.name }}</h3>
+            <img
+            [src]="item.imageUrl"
+            class="menu-image">
 
-            <p>{{ item.description }}</p>
+            <span class="discount-badge">
 
-            <h4 class="text-success">
-              ₹ {{ item.price }}
-            </h4>
-
-            <span class="badge bg-danger">
               {{ item.discountPercent }}% OFF
+
             </span>
 
-            <br><br>
+          </div>
 
-            <button
-              class="btn btn-dark w-100"
-              (click)="addToCart(item)"
-            >
-              Add To Cart
-            </button>
+          <div class="p-4">
+
+            <h3 class="food-name">
+              {{ item.name }}
+            </h3>
+
+            <p class="food-desc">
+              {{ item.description }}
+            </p>
+
+            <div
+            class="d-flex justify-content-between align-items-center mt-4">
+
+              <h4 class="food-price">
+
+                ₹ {{ item.price }}
+
+              </h4>
+
+              <!-- ADD TO CART -->
+
+              <div
+              *ngIf="getItemQuantity(item.id) === 0">
+
+                <button
+                class="add-btn"
+
+                (click)="addToCart(item)">
+
+                  Add To Cart
+
+                </button>
+
+              </div>
+
+              <!-- QUANTITY BUTTONS -->
+
+              <div
+              class="quantity-box"
+
+              *ngIf="getItemQuantity(item.id) > 0">
+
+                <button
+                class="qty-btn"
+
+                (click)="decreaseQuantity(item)">
+
+                  -
+
+                </button>
+
+                <span class="qty-number">
+
+                  {{ getItemQuantity(item.id) }}
+
+                </span>
+
+                <button
+                class="qty-btn"
+
+                (click)="increaseQuantity(item)">
+
+                  +
+
+                </button>
+
+              </div>
+
+            </div>
 
           </div>
 
@@ -56,7 +126,32 @@
 
       </div>
 
-    }
+    </div>
+
+    <!-- PAGINATION -->
+
+    <div
+    class="d-flex justify-content-center gap-3 mt-5">
+
+      <button
+      class="btn btn-dark px-4"
+
+      (click)="prevPage()">
+
+        ⬅ Previous
+
+      </button>
+
+      <button
+      class="btn btn-dark px-4"
+
+      (click)="nextPage()">
+
+        Next ➡
+
+      </button>
+
+    </div>
 
   </div>
 

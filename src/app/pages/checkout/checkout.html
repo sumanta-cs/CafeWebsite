@@ -1,0 +1,229 @@
+<div class="checkout-page">
+
+  <div class="container py-5">
+
+    <div class="row g-5">
+
+      <!-- LEFT -->
+
+      <div class="col-lg-7">
+
+        <div class="checkout-card">
+
+          <h1 class="checkout-title">
+            Checkout 😎
+          </h1>
+
+          <p class="checkout-subtitle">
+            Enter delivery details
+          </p>
+
+          <!-- NAME -->
+
+          <div class="mb-4">
+
+            <label>
+              Full Name
+            </label>
+
+            <input
+            type="text"
+
+            class="form-control"
+
+            [(ngModel)]="customer.name"
+
+            placeholder="Enter your name">
+
+          </div>
+
+          <!-- PHONE -->
+
+          <div class="mb-4">
+
+            <label>
+              Phone Number
+            </label>
+
+            <input
+            type="text"
+
+            class="form-control"
+
+            [(ngModel)]="customer.phone"
+
+            placeholder="Enter phone number">
+
+          </div>
+
+          <!-- ADDRESS -->
+
+          <div class="mb-4">
+
+            <label>
+              Delivery Address
+            </label>
+
+            <textarea
+            class="form-control"
+
+            rows="5"
+
+            [(ngModel)]="customer.address"
+
+            placeholder="Enter full address">
+
+            </textarea>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div class="col-lg-5">
+
+        <div class="summary-card">
+
+          <h2 class="summary-title">
+            Order Summary 🛒
+          </h2>
+
+          <!-- ITEMS -->
+
+          <div
+          *ngFor="let item of cartItems"
+
+          class="summary-item">
+
+            <div>
+
+              <h5>
+                {{ item.name }}
+              </h5>
+
+              <p>
+
+                Qty:
+                {{ item.quantity }}
+
+              </p>
+
+            </div>
+
+            <h5 class="text-success">
+
+              ₹
+
+              {{
+                (
+                  item.price -
+
+                  (
+                    item.price *
+                    item.discountPercent / 100
+                  )
+                )
+
+                * item.quantity
+              }}
+
+            </h5>
+
+          </div>
+
+          <hr>
+
+          <!-- TOTAL -->
+
+          <div
+          class="d-flex justify-content-between align-items-center mb-4">
+
+            <h3>
+              Total
+            </h3>
+
+            <h2 class="total-price">
+
+              ₹ {{ total }}
+
+            </h2>
+
+          </div>
+
+          <!-- PAYMENT -->
+
+          <div class="payment-box">
+
+            <h4>
+              Payment Method 💳
+            </h4>
+
+            <div class="payment-method">
+
+              <span>
+                Razorpay
+              </span>
+
+              <span class="live-badge">
+                TEST MODE
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- BUTTON -->
+
+          <button
+          class="pay-btn"
+
+          (click)="placeOrder()"
+
+          [disabled]="isProcessing">
+
+            {{ isProcessing
+            ? 'Processing Payment...'
+            : 'Pay Now 💳' }}
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- PAYMENT LOADER -->
+
+<div
+class="payment-loader"
+
+*ngIf="isProcessing">
+
+  <div class="loader-box">
+
+    <div
+    class="spinner-border text-light mb-4"
+
+    style="width:70px; height:70px;">
+
+    </div>
+
+    <h1>
+      Processing Payment 💳
+    </h1>
+
+    <p>
+      Please wait...
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,70 @@
+.sidebar
+{
+    width: 260px;
+
+    height: 100vh;
+
+    background: #111;
+
+    padding: 40px 20px;
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.logo
+{
+    color: white;
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    margin-bottom: 40px;
+}
+
+.sidebar a
+{
+    text-decoration: none;
+
+    color: white;
+
+    padding: 15px 18px;
+
+    border-radius: 14px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.sidebar a:hover
+{
+    background: #6f4e37;
+}
+
+.logout-btn
+{
+    border: none;
+
+    background: crimson;
+
+    color: white;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    font-weight: bold;
+
+    margin-top: auto;
+}

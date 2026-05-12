@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Cart } from '../../services/cart';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './cart.html',
   styleUrl: './cart.css'
 })
@@ -22,9 +23,17 @@ export class CartComponent implements OnInit {
     this.cartItems = this.cartService.getCartItems();
 
     this.calculateTotal();
+    
   }
 
+clearCart()
+{
+    this.cartItems = [];
 
+    this.total = 0;
+
+    sessionStorage.clear();
+}
   increaseQuantity(item: any)
   {
       item.quantity++;
@@ -32,6 +41,7 @@ export class CartComponent implements OnInit {
       this.saveCart();
 
       this.calculateTotal();
+      
   }
 
 
@@ -77,7 +87,7 @@ export class CartComponent implements OnInit {
 
   saveCart()
   {
-      localStorage.setItem(
+      sessionStorage.setItem(
         'cart',
         JSON.stringify(this.cartItems)
       );

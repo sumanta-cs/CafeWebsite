@@ -1,1 +1,114 @@
-<p>navbar works!</p>
+<nav class="navbar navbar-expand-lg custom-navbar" *ngIf="!hideNavbar">
+
+  <div class="container">
+
+    <a
+    class="navbar-brand logo"
+
+    routerLink="/">
+
+      ☕ CafeUI
+
+    </a>
+
+    <button
+    class="navbar-toggler bg-light"
+
+    type="button"
+
+    data-bs-toggle="collapse"
+
+    data-bs-target="#navbarNav">
+
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div
+    class="collapse navbar-collapse"
+
+    id="navbarNav">
+
+   <ul class="navbar-nav ms-auto">
+
+  <!-- BEFORE LOGIN -->
+
+ 
+
+    <li class="nav-item">
+
+      <a
+      class="nav-link"
+
+      routerLink="/">
+
+        Home
+
+      </a>
+
+    </li>
+
+    <li class="nav-item">
+
+      <a
+      class="nav-link"
+
+      routerLink="/menu">
+
+        Menu
+
+      </a>
+
+    </li>
+
+    <li class="nav-item">
+
+      <a
+      class="nav-link"
+
+      routerLink="/cart">
+
+        Cart 🛒
+
+      </a>
+
+    </li>
+
+    <li class="nav-item">
+
+      <a
+      class="nav-link"
+
+      routerLink="/track-order">
+
+        Track Order
+
+      </a>
+
+    </li>
+
+    <li class="nav-item">
+
+      <a
+      class="nav-link"
+
+      routerLink="/login">
+
+        Login
+
+      </a>
+
+    </li>
+
+  
+
+  <!-- AFTER LOGIN -->
+
+  
+</ul>
+
+    </div>
+
+  </div>
+
+</nav>

@@ -59,6 +59,8 @@ export class LoginComponent {
             'token',
             res.token
           );
+         this.router.navigate(['/admin']
+);
 
           Swal.fire({
 

@@ -1,333 +1,467 @@
-<div class="container mt-5">
+<app-admin-sidebar></app-admin-sidebar>
 
-  
-<div class="d-flex justify-content-between mb-4">
+<div class="admin-layout">
 
-    <h1>
-        Admin Panel
-    </h1>
+  <!-- LOADER -->
 
-    <button
-        class="btn btn-danger"
-        (click)="logout()">
+  <div
+  class="loading-box"
+  *ngIf="isLoading">
 
-        Logout
+    <div class="loader-card">
 
-    </button>
+      <div
+      class="spinner-border text-dark mb-3">
 
-</div>
-<div class="row mb-5">
+      </div>
 
-    <div class="col-md-3">
-
-        <div class="card shadow p-4 text-center">
-
-            <h5>Total Products</h5>
-
-            <h2>
-                {{ totalProducts }}
-            </h2>
-
-        </div>
+      <h5>
+        Loading Products...
+      </h5>
 
     </div>
 
-    <div class="col-md-3">
+  </div>
 
-        <div class="card shadow p-4 text-center">
+  <!-- MAIN CONTENT -->
 
-            <h5>Total Categories</h5>
+  <div class="main-content">
 
-            <h2>
-                {{ totalCategories }}
-            </h2>
+    <!-- HEADER -->
 
-        </div>
+    <div
+    class="d-flex justify-content-between align-items-center mb-5">
 
-    </div>
+      <div>
 
-    <div class="col-md-3">
+        <h1 class="admin-title">
+          Admin Panel 😎
+        </h1>
 
-        <div class="card shadow p-4 text-center">
+        <p class="admin-subtitle">
+          Manage Products & Categories
+        </p>
 
-            <h5>Total Value</h5>
-
-            <h2>
-                ₹ {{ totalValue }}
-            </h2>
-
-        </div>
+      </div>
 
     </div>
 
-    <div class="col-md-3">
+    <!-- STATS -->
 
-        <div class="card shadow p-4 text-center">
+    <div class="row mb-5">
 
-            <h5>Discount Products</h5>
+      <div class="col-md-3 mb-4">
 
-            <h2>
-                {{ discountProducts }}
-            </h2>
+        <div class="stats-card">
+
+          <h5>Total Products</h5>
+
+          <h1>
+            {{ totalProducts }}
+          </h1>
 
         </div>
 
+      </div>
+
+      <div class="col-md-3 mb-4">
+
+        <div class="stats-card">
+
+          <h5>Total Categories</h5>
+
+          <h1>
+            {{ totalCategories }}
+          </h1>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 mb-4">
+
+        <div class="stats-card">
+
+          <h5>Total Value</h5>
+
+          <h1>
+            ₹ {{ totalValue }}
+          </h1>
+
+        </div>
+
+      </div>
+
+      <div class="col-md-3 mb-4">
+
+        <div class="stats-card">
+
+          <h5>Discount Products</h5>
+
+          <h1>
+            {{ discountProducts }}
+          </h1>
+
+        </div>
+
+      </div>
+
     </div>
 
-</div>
     <!-- CATEGORY SECTION -->
 
-    <div class="card shadow p-4 mb-5">
+    <div class="category-wrapper mb-5">
 
-        <h3 class="mb-4">
-            Add Category
-        </h3>
+      <!-- ADD CATEGORY -->
+
+      <div class="mini-card">
+
+        <h4 class="mini-title">
+          Add Category
+        </h4>
 
         <div class="d-flex gap-2">
 
-            <input
-                type="text"
-                class="form-control"
-                placeholder="Category Name"
-                [(ngModel)]="categoryName">
+          <input
+          type="text"
 
-            <button
-                class="btn btn-dark"
-                (click)="addCategory()">
+          class="form-control"
 
-                Add
+          placeholder="Category Name"
 
-            </button>
+          [(ngModel)]="categoryName">
+
+          <button
+          class="dark-btn"
+
+          (click)="addCategory()">
+
+            Add
+
+          </button>
 
         </div>
 
-    </div>
+      </div>
 
-    <!-- CATEGORY LIST -->
+      <!-- CATEGORY LIST -->
 
-    <div class="card shadow p-4 mb-5">
+      <div class="mini-card">
 
-        <h3 class="mb-4">
-            Category List
-        </h3>
+        <h4 class="mini-title">
+          Categories
+        </h4>
 
         <div
-            class="d-flex
-                   justify-content-between
-                   align-items-center
-                   border
-                   p-2
-                   rounded
-                   mb-2"
+        class="d-flex flex-wrap gap-2 category-scroll">
 
-            *ngFor="let category of categories">
+          <div
+          class="category-badge"
 
-            <h5 class="m-0">
-                {{ category.name }}
-            </h5>
+          *ngFor="let category of categories">
 
-            <button
-                class="btn btn-danger btn-sm"
-                (click)="deleteCategory(category.id)">
+            {{ category.name }}
 
-                Delete
+            <span
+            (click)="deleteCategory(category.id)">
 
-            </button>
+              ✖
+
+            </span>
+
+          </div>
 
         </div>
+
+      </div>
 
     </div>
 
-    <!-- PRODUCT SECTION -->
+    <!-- PRODUCT FORM -->
 
-    <div class="card shadow p-4 mb-5">
+    <div class="custom-card mb-5">
 
-        <h3 class="mb-4">
-            {{ isEdit ? 'Update Product' : 'Add Product' }}
-        </h3>
+      <h2 class="section-title">
 
-        <div class="mb-3">
+        {{ isEdit
+        ? 'Update Product'
+        : 'Add Product' }}
 
-            <label>Name</label>
+      </h2>
 
-            <input
-                type="text"
-                class="form-control"
-                [(ngModel)]="product.name">
+      <!-- NAME -->
 
-        </div>
+      <div class="mb-4">
 
-        <div class="mb-3">
+        <label>
+          Name
+        </label>
 
-            <label>Description</label>
+        <input
+        type="text"
 
-            <textarea
-                class="form-control"
-                [(ngModel)]="product.description">
+        class="form-control"
 
-            </textarea>
+        [(ngModel)]="product.name">
 
-        </div>
+      </div>
 
-        <div class="mb-3">
+      <!-- DESCRIPTION -->
 
-            <label>Price</label>
+      <div class="mb-4">
 
-            <input
-                type="number"
-                class="form-control"
-                [(ngModel)]="product.price">
+        <label>
+          Description
+        </label>
 
-        </div>
+        <textarea
+        class="form-control"
 
-        <div class="mb-3">
+        rows="4"
 
-            <label>Discount %</label>
+        [(ngModel)]="product.description">
 
-            <input
-                type="number"
-                class="form-control"
-                [(ngModel)]="product.discountPercent">
+        </textarea>
 
-        </div>
+      </div>
 
-        <div class="mb-3">
+      <!-- PRICE / DISCOUNT / CATEGORY -->
 
-            <label>Category</label>
+      <div class="row">
 
-            <select
-                class="form-select"
-                [(ngModel)]="product.categoryId">
+        <div class="col-md-4 mb-4">
 
-                <option value="">
-                    Select Category
-                </option>
+          <label>
+            Price
+          </label>
 
-                <option
-                    *ngFor="let category of categories"
-                    [ngValue]="category.id">
+          <input
+          type="number"
 
-                    {{ category.name }}
+          class="form-control"
 
-                </option>
-
-            </select>
+          [(ngModel)]="product.price">
 
         </div>
 
-        <div class="mb-4">
+        <div class="col-md-4 mb-4">
 
-            <label>Choose Image</label>
+          <label>
+            Discount %
+          </label>
 
-            <input
-                type="file"
-                #fileInput
-                class="form-control"
-                (change)="onFileSelect($event)">
+          <input
+          type="number"
 
-            <div class="mt-3">
+          class="form-control"
 
-                <img
-                    [src]="imagePreview"
-                    class="img-fluid rounded shadow"
-                    style="height:250px;
-                           width:300px;
-                           object-fit:cover;">
-
-            </div>
+          [(ngModel)]="product.discountPercent">
 
         </div>
 
-        <button
-            class="btn btn-dark"
-            (click)="addProduct()">
+        <div class="col-md-4 mb-4">
 
-            {{ isEdit ? 'Update Product' : 'Add Product' }}
+          <label>
+            Category
+          </label>
 
-        </button>
+          <select
+          class="form-select"
+
+          [(ngModel)]="product.categoryId">
+
+            <option value="">
+              Select Category
+            </option>
+
+            <option
+            *ngFor="let category of categories"
+
+            [ngValue]="category.id">
+
+              {{ category.name }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+      <!-- FILE INPUT -->
+
+      <div class="mb-4">
+
+        <label>
+          Choose Image
+        </label>
+
+        <input
+        #fileInput
+        type="file"
+
+        class="form-control"
+
+        (change)="onFileSelect($event)">
+
+      </div>
+
+      <!-- IMAGE PREVIEW -->
+
+      <div
+      class="mb-4"
+
+      *ngIf="imagePreview">
+
+        <img
+        [src]="imagePreview"
+
+        class="preview-image">
+
+      </div>
+
+      <!-- BUTTON -->
+
+      <button
+      class="dark-btn"
+
+      (click)="addProduct()">
+
+        {{ isEdit
+        ? 'Update Product'
+        : 'Add Product' }}
+
+      </button>
 
     </div>
 
     <!-- SEARCH -->
 
-    <div class="mb-4">
+    <div class="mb-5">
 
-        <input
-            type="text"
-            class="form-control"
-            placeholder="Search Product..."
-            [(ngModel)]="searchText">
+      <input
+      type="text"
+
+      class="form-control search-box"
+
+      placeholder="Search Product..."
+
+      [(ngModel)]="searchText">
 
     </div>
 
     <!-- PRODUCT LIST -->
 
-    <h2 class="mb-4">
+    <div
+    class="d-flex justify-content-between align-items-center mb-4">
+
+      <h2 class="section-title">
         Product List
-    </h2>
+      </h2>
+
+    </div>
 
     <div class="row">
 
-        <div
-            class="col-md-4 mb-4"
+      <div
+      class="col-lg-4 col-md-6 mb-4"
 
-            *ngFor="
-            let item of products
-            .filter(x =>
-            x.name.toLowerCase()
-            .includes(searchText.toLowerCase()))
-            ">
+      *ngFor="let item of paginatedProducts; trackBy: trackByProduct">
 
-            <div class="card shadow-lg border-0 h-100">
+        <div class="product-card">
 
-                <img
-                    [src]="item.imageUrl"
-                    class="card-img-top"
-                    style="height:250px;
-                           object-fit:cover;">
+          <!-- IMAGE -->
 
-                <div class="card-body">
+          <img
+          [src]="item.imageUrl"
 
-                    <h3>{{ item.name }}</h3>
+          class="product-image">
 
-                    <p>{{ item.description }}</p>
+          <!-- CONTENT -->
 
-                    <h4 class="text-success">
-                        ₹ {{ item.price }}
-                    </h4>
+          <div class="p-3">
 
-                    <span class="badge bg-danger">
-                        {{ item.discountPercent }}% OFF
-                    </span>
+            <h4>
+              {{ item.name }}
+            </h4>
 
-                    <br><br>
+            <p class="product-desc">
 
-                    <div class="d-flex gap-2">
+              {{ item.description }}
 
-                        <button
-                            class="btn btn-primary flex-fill"
-                            (click)="editProduct(item)">
+            </p>
 
-                            Edit
+            <h5 class="price">
 
-                        </button>
+              ₹ {{ item.price }}
 
-                        <button
-                            class="btn btn-danger flex-fill"
-                            (click)="deleteProduct(item.id)">
+            </h5>
 
-                            Delete
+            <span class="discount-badge">
 
-                        </button>
+              {{ item.discountPercent }}% OFF
 
-                    </div>
+            </span>
 
-                </div>
+            <!-- BUTTONS -->
+
+            <div
+            class="d-flex gap-2 mt-3">
+
+              <button
+              class="edit-btn flex-fill"
+
+              (click)="editProduct(item)">
+
+                Edit
+
+              </button>
+
+              <button
+              class="delete-btn flex-fill"
+
+              (click)="deleteProduct(item.id)">
+
+                Delete
+
+              </button>
 
             </div>
 
+          </div>
+
         </div>
 
+      </div>
+
     </div>
+
+    <!-- PAGINATION -->
+
+    <div
+    class="d-flex justify-content-center gap-3 mt-5">
+
+      <button
+      class="dark-btn"
+
+      (click)="prevPage()">
+
+        ⬅ Previous
+
+      </button>
+
+      <button
+      class="dark-btn"
+
+      (click)="nextPage()">
+
+        Next ➡
+
+      </button>
+
+    </div>
+
+  </div>
 
 </div>

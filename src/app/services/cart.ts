@@ -9,7 +9,7 @@ export class Cart {
 
   constructor() {
 
-    const data = localStorage.getItem('cart');
+    const data = sessionStorage.getItem('cart');
 
     if (data) {
 
@@ -38,7 +38,7 @@ export class Cart {
 
     }
 
-    localStorage.setItem(
+    sessionStorage.setItem(
       'cart',
       JSON.stringify(this.cartItems)
     );
